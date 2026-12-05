@@ -14,7 +14,7 @@ class UserAdmin(BaseUserAdmin):
         (None,           {'fields': ('email', 'password')}),
         ('Personal info', {'fields': ('first_name', 'last_name', 'role')}),
         ('Permissions',   {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
-        ('Timestamps',    {'fields': ('created_at', 'updated_at')}),
+        ('Dates',         {'fields': ('last_login', 'date_joined')}),
     )
     add_fieldsets = (
         (None, {
@@ -22,18 +22,18 @@ class UserAdmin(BaseUserAdmin):
             'fields': ('email', 'first_name', 'last_name', 'role', 'password1', 'password2'),
         }),
     )
-    readonly_fields = ['created_at', 'updated_at']
+    readonly_fields = ['last_login', 'date_joined']
 
 
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
-    list_display  = ['user', 'phone', 'enrollment_date', 'created_at']
+    list_display  = ['user', 'phone', 'enrollment_date']
     search_fields = ['user__email', 'user__first_name', 'user__last_name']
-    readonly_fields = ['enrollment_date', 'created_at', 'updated_at']
+    readonly_fields = ['enrollment_date']
 
 
 @admin.register(Teacher)
 class TeacherAdmin(admin.ModelAdmin):
-    list_display  = ['user', 'subject', 'phone', 'hire_date', 'created_at']
+    list_display  = ['user', 'subject', 'phone', 'hire_date']
     search_fields = ['user__email', 'user__first_name', 'user__last_name', 'subject']
-    readonly_fields = ['hire_date', 'created_at', 'updated_at']
+    readonly_fields = ['hire_date']

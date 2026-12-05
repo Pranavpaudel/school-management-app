@@ -24,8 +24,8 @@ def get_tokens_for_user(user):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model  = User
-        fields = ['id', 'email', 'first_name', 'last_name', 'role', 'is_active', 'created_at']
-        read_only_fields = ['id', 'created_at']
+        fields = ['id', 'email', 'first_name', 'last_name', 'role', 'is_active']
+        read_only_fields = ['id']
 
 
 # ---------------------------------------------------------------------------
@@ -54,11 +54,11 @@ class StudentRegisterSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         profile_data = {
-            'phone':         validated_data.pop('phone', None),
+            'phone':         validated_data.pop('phone', ''),
             'date_of_birth': validated_data.pop('date_of_birth', None),
-            'address':       validated_data.pop('address', None),
+            'address':       validated_data.pop('address', ''),
         }
-        user = User.objects.create_user(role='student', **validated_data)
+        user = User.objects.create_user(username=validated_data['email'], role='student', **validated_data)
         Student.objects.create(user=user, **profile_data)
         return user
 
@@ -89,11 +89,11 @@ class TeacherRegisterSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         profile_data = {
-            'phone':   validated_data.pop('phone', None),
-            'subject': validated_data.pop('subject', None),
-            'bio':     validated_data.pop('bio', None),
+            'phone':   validated_data.pop('phone', ''),
+            'subject': validated_data.pop('subject', ''),
+            'bio':     validated_data.pop('bio', ''),
         }
-        user = User.objects.create_user(role='teacher', **validated_data)
+        user = User.objects.create_user(username=validated_data['email'], role='teacher', **validated_data)
         Teacher.objects.create(user=user, **profile_data)
         return user
 
@@ -125,8 +125,8 @@ class StudentProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model  = Student
-        fields = ['id', 'user', 'phone', 'date_of_birth', 'enrollment_date', 'address', 'created_at']
-        read_only_fields = ['id', 'enrollment_date', 'created_at']
+        fields = ['id', 'user', 'phone', 'date_of_birth', 'enrollment_date', 'address']
+        read_only_fields = ['id', 'enrollment_date']
 
 
 class StudentListSerializer(serializers.ModelSerializer):
@@ -149,8 +149,8 @@ class TeacherProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model  = Teacher
-        fields = ['id', 'user', 'phone', 'subject', 'bio', 'hire_date', 'created_at']
-        read_only_fields = ['id', 'hire_date', 'created_at']
+        fields = ['id', 'user', 'phone', 'subject', 'bio', 'hire_date']
+        read_only_fields = ['id', 'hire_date']
 
 
 class TeacherListSerializer(serializers.ModelSerializer):
